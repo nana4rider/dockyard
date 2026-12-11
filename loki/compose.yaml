@@ -7,6 +7,7 @@ services:
       - ~/data/loki:/loki
     env_file:
       - ~/config/common/base.env
+      - ~/config/loki/app.env
     ports:
       - '3100:3100'
     networks:
