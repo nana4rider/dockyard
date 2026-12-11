@@ -6,7 +6,7 @@ services:
       - /var/run/docker.sock:/var/run/docker.sock
       - /etc/machine-id:/etc/machine-id:ro
       - /:/host:ro,rslave
-      - ~/repository/monitoring/alloy/config_manager.alloy:/etc/alloy/config.alloy
+      - ~/config/alloy/config.alloy:/etc/alloy/config.alloy
       - ~/data/alloy:/var/lib/alloy/data
     env_file:
       - ~/config/common/base.env

@@ -3,7 +3,7 @@ services:
     image: grafana/grafana:13.4.0
     container_name: grafana
     volumes:
-      - ~/repository/monitoring/grafana/grafana.ini:/etc/grafana/grafana.ini
+      - ~/config/grafana/grafana.ini:/etc/grafana/grafana.ini
       - ~/data/grafana:/var/lib/grafana
     env_file:
       - ~/config/common/base.env
