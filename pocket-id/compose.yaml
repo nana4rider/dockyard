@@ -3,8 +3,8 @@ services:
     image: ghcr.io/pocket-id/pocket-id:v3.0.0
     container_name: pocket-id
     volumes:
-      - ~/data/pocket-id:/app/data
-      - pocket-id-cache:/app/cache
+      - ~/data/pocket-id/data:/app/data
+      - ~/data/pocket-id/cache:/app/cache
     env_file:
       - ~/config/common/base.env
       - ~/config/pocket-id/app.env
@@ -24,6 +24,3 @@ services:
 networks:
   common_network:
     external: true
-
-volumes:
-  pocket-id-cache:
