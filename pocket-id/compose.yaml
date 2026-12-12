@@ -4,6 +4,7 @@ services:
     container_name: pocket-id
     volumes:
       - ~/data/pocket-id:/app/data
+      - pocket-id-cache:/app/cache
     env_file:
       - ~/config/common/base.env
       - ~/config/pocket-id/app.env
@@ -18,7 +19,11 @@ services:
       timeout: 5s
       retries: 2
       start_period: 10s
+    user: "1000:1000"
 
 networks:
   common_network:
     external: true
+
+volumes:
+  pocket-id-cache:
