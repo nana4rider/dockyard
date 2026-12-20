@@ -1,0 +1,19 @@
+services:
+  gomi2ical:
+    build:
+      context: .
+      ssh:
+        - default=${HOME}/.ssh/id_ed25519
+    container_name: gomi2ical
+    env_file:
+      - ~/config/common/base.env
+      - ~/config/gomi2ical/app.env
+    ports:
+      - '5001:5001'
+    networks:
+      - common_network
+    restart: always
+
+networks:
+  common_network:
+    external: true
