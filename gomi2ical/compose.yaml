@@ -2,7 +2,6 @@ services:
   gomi2ical:
     build:
       context: .
-      no_cache: true
       ssh:
         - default=${HOME}/.ssh/id_ed25519
     container_name: gomi2ical
