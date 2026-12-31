@@ -1,6 +1,6 @@
 services:
   cadvisor:
-    image: ghcr.io/google/cadvisor:v0.55.1
+    image: ghcr.io/google/cadvisor:v0.62.0
     container_name: cadvisor
     volumes:
       - /:/rootfs:ro
