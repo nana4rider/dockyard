@@ -8,21 +8,52 @@
       "enabled": false
     },
     {
+      "description": "Use GitHub Releases timestamps for versioned GHCR images",
       "matchManagers": ["docker-compose"],
       "matchDatasources": ["docker"],
-      "matchUpdateTypes": ["patch"],
-      "minimumReleaseAge": "1 days",
-      "automerge": true,
-      "automergeType": "pr"
+      "matchPackageNames": [
+        "ghcr.io/homarr-labs/homarr",
+        "ghcr.io/pocket-id/pocket-id",
+        "ghcr.io/requarks/wiki"
+      ],
+      "overrideDatasource": "github-releases",
+      "overridePackageName": "{{replace '^ghcr\\.io/' '' packageName}}"
+    },
+    {
+      "description": "smartctl_exporter image versions follow the upstream GitHub releases",
+      "matchManagers": ["docker-compose"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["ghcr.io/joryirving/smartctl_exporter"],
+      "overrideDatasource": "github-releases",
+      "overridePackageName": "prometheus-community/smartctl_exporter",
+      "extractVersion": "^v(?<version>.*)$"
+    },
+    {
+      "description": "Use GitHub Releases timestamps for cAdvisor",
+      "matchManagers": ["docker-compose"],
+      "matchDatasources": ["docker"],
+      "matchPackageNames": ["gcr.io/cadvisor/cadvisor"],
+      "overrideDatasource": "github-releases",
+      "overridePackageName": "google/cadvisor"
     },
     {
       "matchManagers": ["docker-compose"],
-      "matchDatasources": ["docker"],
+      "matchDatasources": ["docker", "github-releases"],
+      "matchUpdateTypes": ["patch"],
+      "minimumReleaseAge": "1 days",
+      "automerge": true,
+      "automergeType": "pr",
+      "internalChecksFilter": "none"
+    },
+    {
+      "matchManagers": ["docker-compose"],
+      "matchDatasources": ["docker", "github-releases"],
       "matchUpdateTypes": ["minor"],
       "minimumReleaseAge": "1 days",
       "matchCurrentVersion": "!/^v?0\\./",
       "automerge": true,
-      "automergeType": "pr"
+      "automergeType": "pr",
+      "internalChecksFilter": "none"
     },
     {
       "matchFileNames": ["wikijs/compose.yaml"],
