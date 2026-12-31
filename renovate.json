@@ -12,6 +12,7 @@
       "matchManagers": ["docker-compose"],
       "matchDatasources": ["docker"],
       "matchPackageNames": [
+        "ghcr.io/google/cadvisor",
         "ghcr.io/homarr-labs/homarr",
         "ghcr.io/pocket-id/pocket-id",
         "ghcr.io/requarks/wiki"
@@ -27,14 +28,6 @@
       "overrideDatasource": "github-releases",
       "overridePackageName": "prometheus-community/smartctl_exporter",
       "extractVersion": "^v(?<version>.*)$"
-    },
-    {
-      "description": "Use GitHub Releases timestamps for cAdvisor",
-      "matchManagers": ["docker-compose"],
-      "matchDatasources": ["docker"],
-      "matchPackageNames": ["gcr.io/cadvisor/cadvisor"],
-      "overrideDatasource": "github-releases",
-      "overridePackageName": "google/cadvisor"
     },
     {
       "matchManagers": ["docker-compose"],
