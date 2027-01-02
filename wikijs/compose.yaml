@@ -1,6 +1,6 @@
 services:
   app:
-    image: ghcr.io/requarks/wiki:3.14.0
+    image: ghcr.io/requarks/wiki:3.15.0
     container_name: wikijs
     depends_on:
       - db
